@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Birthday Surprise for Vaibhavi</title>
+
+<title>Birthday Surprise for Vaibhavi💗🥰 </title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap');
@@ -194,6 +195,12 @@ p {
     #100d1c;
 }
 
+#finalPage {
+  background:
+    radial-gradient(circle at 50% 20%, #49304d, transparent 55%),
+    #100d1c;
+}
+
 .cake {
   position: relative;
   width: 220px;
@@ -258,7 +265,7 @@ p {
   top: -25px;
   left: -3px;
   box-shadow: 0 0 20px #ffb347;
-  animation: flame 0.5s infinite alternate;
+  animation: flame .5s infinite alternate;
 }
 
 @keyframes flame {
@@ -331,48 +338,102 @@ p {
   to { transform: scale(1.8); opacity: 0; }
 }
 
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin: 25px 0;
-}
+/* PHOTO SLIDESHOW */
 
-.photo {
-  height: 190px;
-  border-radius: 18px;
-  overflow: hidden;
-  background: linear-gradient(135deg, #51365f, #d18cb7);
-  border: 2px solid rgba(255,255,255,.15);
-}
-
-.photo img {
+.memory-frame {
+  position: relative;
   width: 100%;
-  height: 100%;
+  max-width: 420px;
+  margin: 25px auto 15px;
+  padding: 12px;
+  background: linear-gradient(135deg, #ffe5f1, #d9c0ff);
+  border-radius: 22px;
+  box-shadow: 0 0 35px rgba(255,182,213,.2);
+  cursor: pointer;
+}
+
+.memory-frame img {
+  display: block;
+  width: 100%;
+  height: 380px;
   object-fit: cover;
+  border-radius: 14px;
+  background: #34243f;
+  transition: opacity .3s, transform .3s;
 }
 
-.photo-placeholder {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 40px;
+.memory-frame img.changing {
+  opacity: .2;
+  transform: scale(.97);
 }
 
-.upload {
-  display: inline-block;
-  padding: 12px 18px;
-  background: rgba(255,255,255,.1);
-  border-radius: 30px;
-  color: white;
+.memory-hint {
+  margin-top: 12px;
+  color: #ffe6a7;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.memory-counter {
+  color: var(--pink);
   font-size: 13px;
   margin: 10px 0;
-  border: 1px solid rgba(255,255,255,.2);
 }
 
-#photoInput {
-  display: none;
+.memory-caption {
+  font-family: 'Great Vibes', cursive;
+  font-size: 32px;
+  color: #ffe6a7;
+  margin: 12px 0;
+}
+
+/* SECRET LETTER */
+
+.envelope {
+  width: 220px;
+  height: 145px;
+  margin: 30px auto;
+  position: relative;
+  background: #f7b9d7;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 0 35px rgba(255,182,213,.25);
+  overflow: hidden;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  border-left: 110px solid transparent;
+  border-right: 110px solid transparent;
+  border-bottom: 95px solid #e88dbb;
+  z-index: 3;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 110px solid transparent;
+  border-right: 110px solid transparent;
+  border-top: 85px solid #ffd9ea;
+  transform-origin: top;
+  transition: transform .8s;
+  z-index: 4;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope-heart {
+  position: absolute;
+  z-index: 5;
+  top: 55px;
+  left: 90px;
+  font-size: 35px;
 }
 
 .letter-paper {
@@ -383,6 +444,12 @@ p {
   margin: 25px 0;
   text-align: left;
   box-shadow: 0 0 35px rgba(255,182,213,.15);
+  animation: letterAppear .8s ease;
+}
+
+@keyframes letterAppear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .letter-paper p {
@@ -432,10 +499,25 @@ footer {
   }
 }
 
+/* FIREWORKS */
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 50;
+  pointer-events: none;
+}
+
 @media (max-width: 450px) {
-  .card { padding: 30px 16px; }
-  .gallery { gap: 8px; }
-  .photo { height: 150px; }
+  .card {
+    padding: 30px 16px;
+  }
+
+  .memory-frame img {
+    height: 330px;
+  }
 }
 </style>
 </head>
@@ -443,6 +525,7 @@ footer {
 <body>
 
 <div id="stars"></div>
+<canvas id="fireworks"></canvas>
 
 <button id="musicBtn" onclick="toggleMusic()">
   ♫ Music: OFF
@@ -484,9 +567,7 @@ footer {
 
     <div class="small-title">Today is all about you</div>
 
-    <h1 class="script glow">
-      Happy Birthday
-    </h1>
+    <h1 class="script glow">Happy Birthday</h1>
 
     <h2 style="color:#ffe6a7;">
       Vaibhavi 🎂
@@ -522,9 +603,7 @@ footer {
     </p>
 
     <div class="cake">
-
       <div class="cake-top"></div>
-
       <div class="cake-body"></div>
 
       <div class="candle" id="candle">
@@ -532,7 +611,6 @@ footer {
       </div>
 
       <div class="cake-plate"></div>
-
     </div>
 
     <p id="cakeMessage">
@@ -563,7 +641,7 @@ footer {
       specially for your birthday.
     </p>
 
-    <div class="balloon-area" id="balloonArea">
+    <div class="balloon-area">
 
       <div class="balloon" style="background:#ff9acb"
       onclick="popBalloon(this,0)">♡</div>
@@ -591,7 +669,7 @@ footer {
   </div>
 </section>
 
-<!-- PAGE 5 -->
+<!-- PAGE 5: PHOTO SLIDESHOW -->
 <section class="page hidden" id="memories">
   <div class="card">
 
@@ -600,40 +678,36 @@ footer {
     <h2 class="script">Beautiful Memories</h2>
 
     <p>
-      Every picture has a story.<br>
-      Add your favourite photos here.
+      Tap the photo to see the next memory.<br>
+      Every picture holds a little story. ♡
     </p>
 
-    <label class="upload" for="photoInput">
-      + Add Your Photos
-    </label>
+    <div class="memory-frame" onclick="nextMemory()">
+      <img id="memoryPhoto" src="photo1.jpg"
+      alt="Birthday memory of Vaibhavi">
 
-    <input
-      type="file"
-      id="photoInput"
-      accept="image/*"
-      multiple
-    >
-
-    <div class="gallery" id="gallery">
-
-      <div class="photo">
-        <div class="photo-placeholder">📷</div>
+      <div class="memory-hint">
+        TAP PHOTO FOR NEXT MEMORY ✨
       </div>
-
-      <div class="photo">
-        <div class="photo-placeholder">💖</div>
-      </div>
-
-      <div class="photo">
-        <div class="photo-placeholder">🌸</div>
-      </div>
-
-      <div class="photo">
-        <div class="photo-placeholder">✨</div>
-      </div>
-
     </div>
+
+    <div class="memory-counter" id="memoryCounter">
+      Memory 1 / 5
+    </div>
+
+    <div class="memory-caption" id="memoryCaption">
+      A beautiful moment ♡
+    </div>
+
+    <button class="btn secondary" onclick="previousMemory()">
+      ← Previous
+    </button>
+
+    <button class="btn" onclick="nextMemory()">
+      Next Memory →
+    </button>
+
+    <br>
 
     <button class="btn" onclick="showPage('letter')">
       One Last Surprise 💌
@@ -642,7 +716,7 @@ footer {
   </div>
 </section>
 
-<!-- PAGE 6 -->
+<!-- PAGE 6: SECRET LETTER -->
 <section class="page hidden" id="letter">
   <div class="card">
 
@@ -652,7 +726,23 @@ footer {
       Dear Vaibhavi...
     </h1>
 
-    <div class="letter-paper">
+    <p>
+      There's something special waiting inside.
+    </p>
+
+    <div class="envelope" id="envelope"
+    onclick="openLetter()">
+
+      <div class="envelope-flap"></div>
+      <div class="envelope-heart">♡</div>
+
+    </div>
+
+    <p id="envelopeHint" style="color:#ffe6a7;">
+      Tap the envelope to open your letter 💌
+    </p>
+
+    <div class="letter-paper hidden" id="letterPaper">
 
       <div class="script">
         Happy Birthday! 💗
@@ -704,12 +794,41 @@ footer {
 
     </div>
 
-    <h2 class="script glow">
-      Happy Birthday Vaibhavi!
+    <button class="btn hidden" id="finalButton"
+    onclick="showFinal()">
+      The Final Surprise ✨
+    </button>
+
+  </div>
+</section>
+
+<!-- PAGE 7: FINAL SURPRISE -->
+<section class="page hidden" id="finalPage">
+  <div class="card">
+
+    <div class="small-title">One last thing...</div>
+
+    <h1 class="script glow">
+      Happy Birthday
+    </h1>
+
+    <h2 style="color:#ffe6a7;">
+      Vaibhavi! 💖
     </h2>
 
+    <div style="font-size:45px;margin:25px 0;">
+      ✨ 🎂 ✨
+    </div>
+
     <p>
-      You deserve a beautiful year ahead. ✨
+      May your days be filled with love,<br>
+      laughter, dreams and beautiful memories.
+    </p>
+
+    <br>
+
+    <p class="script" style="font-size:35px;">
+      Keep shining, birthday girl!
     </p>
 
     <button class="btn" onclick="celebrate()">
@@ -728,20 +847,24 @@ footer {
 <script>
 
 // STAR BACKGROUND
+
 const stars = document.getElementById("stars");
 
 for (let i = 0; i < 70; i++) {
   const star = document.createElement("div");
+
   star.className = "star";
   star.textContent = Math.random() > 0.5 ? "✦" : "·";
   star.style.left = Math.random() * 100 + "%";
   star.style.top = Math.random() * 100 + "%";
   star.style.fontSize = (Math.random() * 12 + 5) + "px";
   star.style.animationDelay = Math.random() * 3 + "s";
+
   stars.appendChild(star);
 }
 
 // PAGE NAVIGATION
+
 function showPage(id) {
   document.querySelectorAll(".page").forEach(page => {
     page.classList.add("hidden");
@@ -758,14 +881,13 @@ function showPage(id) {
 }
 
 // OPEN GIFT
+
 function openGift() {
   startMusic();
   showPage("birthday");
-  confetti();
 }
 
 // ORIGINAL SOFT BACKGROUND MUSIC
-// Created using Web Audio - no external song file needed.
 
 let audioContext;
 let musicPlaying = false;
@@ -823,7 +945,6 @@ function musicLoop() {
     );
   });
 
-  // Soft melody
   const melody = [
     523.25, 493.88, 440.00, 392.00,
     440.00, 523.25, 587.33, 523.25
@@ -880,6 +1001,7 @@ function toggleMusic() {
 }
 
 // CAKE CANDLE
+
 let candleBlown = false;
 
 function blowCandle() {
@@ -896,6 +1018,7 @@ function blowCandle() {
 }
 
 // BALLOON WISHES
+
 const wishes = [
   "May your life always be full of happiness! 💖",
   "May all your dreams come true! ✨",
@@ -919,39 +1042,104 @@ function popBalloon(balloon, index) {
   }, 250);
 }
 
-// PHOTO GALLERY
-document.getElementById("photoInput").addEventListener(
-  "change",
-  function(event) {
+// PHOTO SLIDESHOW
 
-    const files = Array.from(event.target.files);
-    const gallery = document.getElementById("gallery");
-
-    gallery.innerHTML = "";
-
-    files.forEach(file => {
-      if (!file.type.startsWith("image/")) return;
-
-      const reader = new FileReader();
-
-      reader.onload = function(e) {
-        const photo = document.createElement("div");
-        photo.className = "photo";
-
-        const img = document.createElement("img");
-        img.src = e.target.result;
-        img.alt = "Birthday memory";
-
-        photo.appendChild(img);
-        gallery.appendChild(photo);
-      };
-
-      reader.readAsDataURL(file);
-    });
+const memories = [
+  {
+    image: "photo1.jpg",
+    caption: "A beautiful moment ♡"
+  },
+  {
+    image: "photo2.jpg",
+    caption: "A memory to treasure ✨"
+  },
+  {
+    image: "photo3.jpg",
+    caption: "Keep smiling, Vaibhavi 🌸"
+  },
+  {
+    image: "photo4.jpg",
+    caption: "Little moments, big memories 💖"
+  },
+  {
+    image: "photo5.jpg",
+    caption: "You deserve all the happiness 🎂"
   }
-);
+];
+
+let memoryIndex = 0;
+
+function updateMemory() {
+  const photo = document.getElementById("memoryPhoto");
+
+  photo.classList.add("changing");
+
+  setTimeout(() => {
+    photo.src = memories[memoryIndex].image;
+
+    document.getElementById("memoryCounter").textContent =
+      "Memory " + (memoryIndex + 1) +
+      " / " + memories.length;
+
+    document.getElementById("memoryCaption").textContent =
+      memories[memoryIndex].caption;
+
+    photo.classList.remove("changing");
+  }, 200);
+}
+
+function nextMemory() {
+  memoryIndex++;
+
+  if (memoryIndex >= memories.length) {
+    memoryIndex = 0;
+  }
+
+  updateMemory();
+}
+
+function previousMemory() {
+  memoryIndex--;
+
+  if (memoryIndex < 0) {
+    memoryIndex = memories.length - 1;
+  }
+
+  updateMemory();
+}
+
+// SECRET LETTER
+
+let letterOpened = false;
+
+function openLetter() {
+  if (letterOpened) return;
+
+  letterOpened = true;
+
+  document.getElementById("envelope").classList.add("open");
+
+  document.getElementById("envelopeHint").textContent =
+    "A little message just for you... 💗";
+
+  setTimeout(() => {
+    document.getElementById("letterPaper").classList.remove("hidden");
+
+    document.getElementById("finalButton").classList.remove("hidden");
+
+    confetti();
+  }, 700);
+}
+
+// FINAL SURPRISE
+
+function showFinal() {
+  showPage("finalPage");
+  startFireworks();
+}
 
 // CONFETTI
+
 function confetti() {
   const colors = [
     "#ffb6d5",
@@ -963,9 +1151,10 @@ function confetti() {
 
   for (let i = 0; i < 45; i++) {
     const piece = document.createElement("div");
-    piece.className = "confetti";
 
+    piece.className = "confetti";
     piece.style.left = Math.random() * 100 + "vw";
+
     piece.style.background =
       colors[Math.floor(Math.random() * colors.length)];
 
@@ -983,10 +1172,115 @@ function confetti() {
   }
 }
 
-// FINAL CELEBRATION
+// GOLDEN FIREWORKS
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let fireworks = [];
+let fireworkAnimation;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function createFirework() {
+  const x = Math.random() * canvas.width;
+  const y = Math.random() * canvas.height * .55 + 50;
+
+  const colors = [
+    "#ffe6a7",
+    "#ffb6d5",
+    "#c8a2ff",
+    "#ffffff"
+  ];
+
+  const color = colors[
+    Math.floor(Math.random() * colors.length)
+  ];
+
+  for (let i = 0; i < 45; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 3 + 1;
+
+    fireworks.push({
+      x: x,
+      y: y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      alpha: 1,
+      color: color,
+      size: Math.random() * 2 + 1
+    });
+  }
+}
+
+function drawFireworks() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  fireworks.forEach((particle, index) => {
+    particle.x += particle.vx;
+    particle.y += particle.vy;
+    particle.vy += .025;
+    particle.alpha -= .012;
+
+    ctx.globalAlpha = Math.max(particle.alpha, 0);
+    ctx.fillStyle = particle.color;
+
+    ctx.beginPath();
+
+    ctx.arc(
+      particle.x,
+      particle.y,
+      particle.size,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fill();
+  });
+
+  ctx.globalAlpha = 1;
+
+  fireworks = fireworks.filter(
+    particle => particle.alpha > 0
+  );
+
+  fireworkAnimation = requestAnimationFrame(drawFireworks);
+}
+
+function startFireworks() {
+  fireworks = [];
+
+  if (fireworkAnimation) {
+    cancelAnimationFrame(fireworkAnimation);
+  }
+
+  drawFireworks();
+
+  let count = 0;
+
+  const interval = setInterval(() => {
+    createFirework();
+    count++;
+
+    if (count >= 8) {
+      clearInterval(interval);
+    }
+  }, 650);
+
+  confetti();
+}
+
+// CELEBRATE AGAIN
+
 function celebrate() {
   showPage("birthday");
-  confetti();
+  startFireworks();
 }
 
 </script>
