@@ -1,363 +1,401 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday Vaibhavi 💗🥰</title>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <script src="https://jsdelivr.net"></script>
-    <style>
-        :root {
-            --bg-cream: #fdf8f5;
-            --primary-pink: #d85c7a;
-            --soft-pink: #fce8ed;
-            --dark-maroon: #4a1525;
-            --text-dark: #3d2c2e;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Vaibhavi 💗🥰</title>
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-        }
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:'Trebuchet MS',sans-serif;
+ background:linear-gradient(135deg,#16002e,#48005b,#a00070);
+ color:white;overflow:hidden;height:100vh;
+}
+.screen{
+ display:none;position:absolute;inset:0;
+ min-height:100vh;width:100%;
+ padding:22px 16px;
+ align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;
+ overflow:hidden;
+}
+.screen.active{display:flex}
+h1{font-size:clamp(30px,8vw,48px);margin:12px 0;color:#ffdbf2}
+h2{font-size:clamp(23px,6vw,32px);margin:12px 0}
+p{font-size:17px;line-height:1.6;margin:10px auto;max-width:500px}
+button{
+ border:0;border-radius:30px;padding:14px 25px;
+ background:linear-gradient(90deg,#ff4e9b,#ff9cce);
+ color:#39002d;font-weight:bold;font-size:17px;
+ margin:10px;cursor:pointer;box-shadow:0 5px 20px #ff62b777;
+}
+input{
+ padding:14px;border-radius:25px;border:2px solid pink;
+ text-align:center;font-size:18px;margin:15px;
+ width:220px;outline:none;
+}
+.emoji{font-size:65px;margin:12px}
+.glow{ text-shadow:0 0 15px #ff7ac2,0 0 30px #ff3caa}
+.small{font-size:14px;color:#ffd7ed}
+#photoBox{
+ display:none;position:fixed;inset:0;background:#000c;
+ align-items:center;justify-content:center;z-index:20;padding:20px;
+}
+.popup-card{
+ background:#fff;color:#590044;border-radius:20px;
+ padding:15px;max-width:90%;max-height:85%; 
+}
+.popup-card img{max-width:100%;max-height:60vh;border-radius:15px;object-fit:contain}
+.popup-card button{display:block;margin:10px auto}
+.balloon{
+ font-size:60px;background:none;border:0;
+ filter:drop-shadow(0 0 10px #ff8bc8);
+ animation:float 2s infinite alternate;
+}
+@keyframes float{to{transform:translateY(-15px) rotate(8deg)}}
+.star{
+ font-size:48px;background:none;border:0;
+ padding:10px;filter:drop-shadow(0 0 10px gold)
+}
+#gameArea{
+ width:min(90vw,360px);height:280px;border:2px dashed #ffb6df;
+ border-radius:20px;position:relative;margin:15px;
+}
+.heart{
+ position:absolute;font-size:38px;border:0;background:none;padding:0;
+}
+.letter{
+ background:#fff0f7;color:#6b004d;padding:25px;
+ border-radius:20px;max-width:500px;line-height:1.8;
+ box-shadow:0 0 30px #ff85ce;
+}
+</style>
+</head>
 
-        body {
-            background-color: var(--bg-cream);
-            color: var(--text-dark);
-            overflow-x: hidden;
-            user-select: none;
-        }
+<body>
 
-        .script-font {
-            font-family: 'Dancing Script', cursive;
-        }
+<!-- 1 INTRO -->
+<section class="screen active" id="s1">
+ <div class="emoji">🎁</div>
+ <h1 class="glow">A Special Surprise!</h1>
+ <h2>For Someone Special ❤️</h2>
+ <p>A little surprise is waiting for you...</p>
+ <button onclick="startExperience()">Open Your Surprise 💝</button>
+ <p class="small">Turn your volume up 🔊</p>
+</section>
 
-        /* Screen Management */
-        .screen {
-            min-height: 100vh;
-            width: 100%;
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            text-align: center;
-            transition: opacity 0.8s ease;
-        }
+<!-- 2 PASSWORD -->
+<section class="screen" id="s2">
+ <div class="emoji">🔐</div>
+ <h1>Secret Surprise</h1>
+ <p>Enter the secret password to unlock your gift ❤️</p>
+ <input id="pass" type="password" placeholder="Enter password">
+ <button onclick="checkPass()">Unlock 💗</button>
+ <p id="error"></p>
+</section>
 
-        .screen.active {
-            display: flex;
-        }
+<!-- 3 BIRTHDAY -->
+<section class="screen" id="s3">
+ <div class="emoji">🎉🎂🎉</div>
+ <h1 class="glow">Happy Birthday</h1>
+ <h1>Vaibhavi ❤️</h1>
+ <p>Today is all about you!</p>
+ <p>May your life always be filled with happiness, love and beautiful memories. ✨</p>
+ <button onclick="show('s4')">Let's Celebrate 🎊</button>
+</section>
 
-        /* 1. Passcode Screen */
-        #passcode-screen {
-            background: linear-gradient(135deg, #fdf8f5 0%, #fce8ed 100%);
-        }
+<!-- 4 CAKE -->
+<section class="screen" id="s4">
+ <h1>Birthday Cake Time! 🎂</h1>
+ <div class="emoji" id="cake">🎂</div>
+ <p id="cakeText">Make a wish and cut your cake!</p>
+ <button onclick="cutCake()">Cut The Cake 🔪</button>
+ <button onclick="show('s5')">Next ❤️</button>
+</section>
 
-        .lock-card {
-            background: white;
-            padding: 35px 25px;
-            border-radius: 24px;
-            box-shadow: 0 15px 35px rgba(216, 92, 122, 0.15);
-            max-width: 360px;
-            width: 100%;
-            border-top: 6px solid var(--dark-maroon);
-        }
+<!-- 5 WISH -->
+<section class="screen" id="s5">
+ <div class="emoji">✨💖✨</div>
+ <h1>Make A Wish!</h1>
+ <p>Close your eyes, make your sweetest wish and smile. Because you deserve all the happiness in the world! 🌸</p>
+ <button onclick="show('s6')">Next Surprise 🎈</button>
+</section>
 
-        .lock-icon {
-            font-size: 36px;
-            margin-bottom: 10px;
-        }
+<!-- 6 BALLOONS -->
+<section class="screen" id="s6">
+ <h1>Pop The Balloons 🎈</h1>
+ <p>Tap each balloon to reveal a memory!</p>
+ <div style="display:flex;flex-wrap:wrap;justify-content:center">
+  <button class="balloon" onclick="openPhoto(1,this)">🎈</button>
+  <button class="balloon" onclick="openPhoto(2,this)">🎈</button>
+  <button class="balloon" onclick="openPhoto(3,this)">🎈</button>
+  <button class="balloon" onclick="openPhoto(4,this)">🎈</button>
+  <button class="balloon" onclick="openPhoto(5,this)">🎈</button>
+  <button class="balloon" onclick="openPhoto(6,this)">🎈</button>
+ </div>
+ <button onclick="show('s7')">Continue 💕</button>
+</section>
 
-        .pass-inputs {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin: 25px 0;
-        }
+<!-- 7 STARS -->
+<section class="screen" id="s7">
+ <h1>Make The Stars Shine ⭐</h1>
+ <p>Tap all five stars to unlock special messages!</p>
+ <div id="stars">
+  <button class="star" onclick="starClick(this,1)">⭐</button>
+  <button class="star" onclick="starClick(this,2)">⭐</button>
+  <button class="star" onclick="starClick(this,3)">⭐</button>
+  <button class="star" onclick="starClick(this,4)">⭐</button>
+  <button class="star" onclick="starClick(this,5)">⭐</button>
+ </div>
+ <p id="starMsg">0 / 5 Stars unlocked</p>
+ <button onclick="show('s8')">Next 🎶</button>
+</section>
 
-        .pass-inputs input {
-            width: 46px;
-            height: 52px;
-            text-align: center;
-            font-size: 20px;
-            font-weight: 600;
-            text-transform: lowercase;
-            border: 2px solid #eed6dc;
-            border-radius: 12px;
-            outline: none;
-            color: var(--dark-maroon);
-            transition: 0.3s;
-        }
+<!-- 8 SONG -->
+<section class="screen" id="s8">
+ <div class="emoji">🎵🎂🎵</div>
+ <h1>Birthday Song!</h1>
+ <h2 class="glow">Happy Birthday Vaibhavi ❤️</h2>
+ <p>Happy Birthday to you...</p>
+ <p>Happy Birthday to you...</p>
+ <p>Happy Birthday dear Vaibhavi...</p>
+ <p>Happy Birthday to you! 🎉</p>
+ <button onclick="playBirthdaySong()">▶ Play Birthday Song</button>
+ <button onclick="show('s9')">Next Surprise 💝</button>
+ <p class="small">The birthday melody will play when you tap Play.</p>
+</section>
 
-        .pass-inputs input:focus {
-            border-color: var(--primary-pink);
-            transform: scale(1.05);
-        }
+<!-- 9 GAME -->
+<section class="screen" id="s9">
+ <h1>Catch The Hearts! 💗</h1>
+ <p>Tap 10 hearts to win your surprise!</p>
+ <p id="score">0 / 10</p>
+ <div id="gameArea">
+  <button class="heart" id="heart" onclick="catchHeart()">💗</button>
+ </div>
+ <button onclick="show('s10')">Skip Game ➜</button>
+</section>
 
-        /* 2. Dark Room Screen */
-        #dark-room-screen {
-            background-color: #0f0c15;
-            color: white;
-            position: relative;
-        }
+<!-- 10 LETTER -->
+<section class="screen" id="s10">
+ <div class="emoji">💌</div>
+ <h1>A Little Letter For You</h1>
+ <div class="letter">
+  Dear Vaibhavi ❤️<br><br>
+  You are truly special. May every day bring you reasons to smile,
+  dreams that come true, and people who make you feel loved.<br><br>
+  Keep smiling, keep shining and always be the beautiful person you are.
+  You deserve the very best! 🌷<br><br>
+  With lots of love ❤️
+ </div>
+ <button onclick="show('s11')">Open Final Surprise 🎁</button>
+</section>
 
-        .stars {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            background-image: radial-gradient(white 1px, transparent 1px);
-            background-size: 40px 40px;
-            opacity: 0.3;
-            pointer-events: none;
-        }
+<!-- 11 FINAL -->
+<section class="screen" id="s11">
+ <div class="emoji">🎆🎉🎆</div>
+ <h1 class="glow">Once Again...</h1>
+ <h1>Happy Birthday</h1>
+ <h1>Vaibhavi ❤️</h1>
+ <p>Keep smiling and shining forever! ✨</p>
+ <div class="emoji">🎂💖🌹</div>
+ <button onclick="show('s1')">Replay Surprise 🔁</button>
+</section>
 
-        .btn-glow {
-            background: #f5c342;
-            color: #2b1d00;
-            border: none;
-            padding: 14px 32px;
-            border-radius: 50px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 25px;
-            box-shadow: 0 0 25px rgba(245, 195, 66, 0.6);
-            transition: transform 0.2s;
-            z-index: 2;
-        }
+<!-- PHOTO POPUP -->
+<div id="photoBox">
+ <div class="popup-card">
+  <h2 id="photoTitle">A Beautiful Memory ❤️</h2>
+  <img id="photoImg" src="" alt="Memory photo">
+  <p id="photoError"></p>
+  <button onclick="closePhoto()">Close 💗</button>
+ </div>
+</div>
 
-        .btn-glow:active {
-            transform: scale(0.95);
-        }
+<script>
+let audioContext;
+let musicTimer;
+let musicPlaying=false;
+let starsFound=new Set();
+let score=0;
+let heartTimer;
 
-        /* Main Experience Container */
-        #main-experience {
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            padding-bottom: 80px;
-        }
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ if(id==='s9') startGame();
+ else stopGame();
+}
 
-        section {
-            width: 100%;
-            max-width: 480px;
-            padding: 50px 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            border-bottom: 1px dashed #ebd3d9;
-        }
+function startExperience(){
+ startBackgroundSong();
+ show('s2');
+}
 
-        .btn-pink {
-            background: var(--primary-pink);
-            color: white;
-            border: none;
-            padding: 12px 28px;
-            border-radius: 50px;
-            font-size: 15px;
-            font-weight: 500;
-            cursor: pointer;
-            margin-top: 15px;
-            box-shadow: 0 8px 20px rgba(216, 92, 122, 0.3);
-            transition: 0.3s;
-        }
+function checkPass(){
+ let p=document.getElementById('pass').value;
+ if(p.toLowerCase()==='pappi'){
+  document.getElementById('error').innerText='';
+  show('s3');
+ }else{
+  document.getElementById('error').innerText='Wrong password! Try again ❤️';
+ }
+}
 
-        .btn-pink:hover {
-            background: var(--dark-maroon);
-        }
+function cutCake(){
+ document.getElementById('cake').innerText='🎂🔪🎉';
+ document.getElementById('cakeText').innerText='Yay! Cake cut! Happy Birthday Vaibhavi! ❤️';
+ confetti();
+}
 
-        /* 3. Cake Cutting Section */
-        .cake-container {
-            position: relative;
-            width: 220px;
-            height: 200px;
-            margin: 30px 0 10px;
-            cursor: pointer;
-        }
+function openPhoto(n,btn){
+ document.getElementById('photoBox').style.display='flex';
+ document.getElementById('photoTitle').innerText='Memory '+n+' ❤️';
+ document.getElementById('photoImg').src='photos/photo'+n+'.jpg';
+ document.getElementById('photoError').innerText='';
+ document.getElementById('photoImg').onerror=function(){
+  document.getElementById('photoError').innerText='Add photo'+n+'.jpg inside the photos folder.';
+ };
+ btn.innerText='💥';
+}
 
-        .cake-body {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-end;
-            height: 100%;
-            transition: transform 0.6s ease;
-        }
+function closePhoto(){
+ document.getElementById('photoBox').style.display='none';
+}
 
-        .candle {
-            width: 8px;
-            height: 30px;
-            background: repeating-linear-gradient(45deg, #fff, #fff 4px, #ff758f 4px, #ff758f 8px);
-            border-radius: 4px;
-            position: relative;
-        }
+function starClick(btn,n){
+ if(starsFound.has(n))return;
+ starsFound.add(n);
+ btn.innerText='🌟';
+ let messages=[
+  'You are amazing! 💖',
+  'Keep smiling! 🌸',
+  'You deserve happiness! ✨',
+  'Never stop shining! 🌟',
+  'You are one of a kind! ❤️'
+ ];
+ document.getElementById('starMsg').innerText=
+  starsFound.size+' / 5 Stars unlocked — '+messages[n-1];
+}
 
-        .flame {
-            width: 12px;
-            height: 18px;
-            background: #ffbe0b;
-            border-radius: 50% 50% 20% 20%;
-            position: absolute;
-            top: -18px;
-            left: -2px;
-            box-shadow: 0 0 15px #ffbe0b;
-            animation: flicker 0.8s infinite alternate;
-        }
+function getAudio(){
+ if(!audioContext){
+  audioContext=new (window.AudioContext||window.webkitAudioContext)();
+ }
+ if(audioContext.state==='suspended')audioContext.resume();
+ return audioContext;
+}
 
-        @keyframes flicker {
-            0% { transform: scale(1); }
-            100% { transform: scale(1.15); }
-        }
+function playNote(freq,start,duration,volume=0.12){
+ let ctx=getAudio();
+ let osc=ctx.createOscillator();
+ let gain=ctx.createGain();
+ osc.type='sine';
+ osc.frequency.value=freq;
+ gain.gain.setValueAtTime(0,start);
+ gain.gain.linearRampToValueAtTime(volume,start+0.03);
+ gain.gain.exponentialRampToValueAtTime(0.001,start+duration);
+ osc.connect(gain);
+ gain.connect(ctx.destination);
+ osc.start(start);
+ osc.stop(start+duration+0.03);
+}
 
-        .tier-top {
-            width: 110px;
-            height: 45px;
-            background: #ffb3c6;
-            border-radius: 12px 12px 0 0;
-            border-bottom: 6px solid #fff;
-        }
+// Happy Birthday melody
+function playBirthdaySong(){
+ let ctx=getAudio();
+ let now=ctx.currentTime+0.15;
+ let notes=[
+  [392,.35],[392,.35],[440,.7],[392,.7],[523,.7],[494,1.1],
+  [392,.35],[392,.35],[440,.7],[392,.7],[587,.7],[523,1.1],
+  [392,.35],[392,.35],[784,.7],[659,.7],[523,.7],[494,.7],[440,1.1],
+  [698,.35],[698,.35],[659,.7],[523,.7],[587,.7],[523,1.2]
+ ];
+ let t=now;
+ notes.forEach(([freq,dur])=>{
+  playNote(freq,t,dur*.85,.15);
+  t+=dur*.55;
+ });
+ confetti();
+}
 
-        .tier-bottom {
-            width: 170px;
-            height: 60px;
-            background: #ff8fab;
-            border-radius: 12px 12px 6px 6px;
-            border-bottom: 8px solid #d85c7a;
-        }
+function startBackgroundSong(){
+ // Browser requires a user tap before audio can play.
+ // A soft instrumental background starts after the opening tap.
+ if(musicPlaying)return;
+ let ctx=getAudio();
+ musicPlaying=true;
+ let melody=[392,440,523,440,392,330,392,523];
+ let i=0;
+ musicTimer=setInterval(()=>{
+  if(!musicPlaying)return;
+  let t=ctx.currentTime;
+  playNote(melody[i%melody.length],t,.28,.025);
+  i++;
+ },450);
+}
 
-        .cut-line {
-            position: absolute;
-            top: 20px;
-            left: 50%;
-            height: 160px;
-            width: 3px;
-            border-left: 3px dashed var(--dark-maroon);
-            transform: translateX(-50%);
-            animation: pulse 1.5s infinite;
-        }
+function stopBackgroundSong(){
+ musicPlaying=false;
+ if(musicTimer)clearInterval(musicTimer);
+}
 
-        .cake-cut .cake-body {
-            transform: scale(1.05);
-        }
+function startGame(){
+ stopGame();
+ score=0;
+ document.getElementById('score').innerText='0 / 10';
+ moveHeart();
+ heartTimer=setInterval(moveHeart,1000);
+}
 
-        .cake-cut .cut-line {
-            display: none;
-        }
+function stopGame(){
+ if(heartTimer)clearInterval(heartTimer);
+}
 
-        /* 4. Memory Balloons */
-        .balloons-wrapper {
-            background: var(--dark-maroon);
-            color: white;
-            border-radius: 24px;
-            padding: 35px 15px;
-            width: 100%;
-            margin-top: 15px;
-        }
+function moveHeart(){
+ let area=document.getElementById('gameArea');
+ let heart=document.getElementById('heart');
+ let maxX=area.clientWidth-48;
+ let maxY=area.clientHeight-48;
+ heart.style.left=Math.floor(Math.random()*maxX)+'px';
+ heart.style.top=Math.floor(Math.random()*maxY)+'px';
+}
 
-        .balloon-row {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 25px;
-            flex-wrap: wrap;
-        }
+function catchHeart(){
+ score++;
+ document.getElementById('score').innerText=score+' / 10';
+ if(score>=10){
+  stopGame();
+  document.getElementById('score').innerText='You Win! 🎉❤️';
+  confetti();
+  setTimeout(()=>show('s10'),1200);
+ }else moveHeart();
+}
 
-        .balloon {
-            width: 65px;
-            height: 80px;
-            background: radial-gradient(circle at 30% 30%, #ff8fab, #c9184a);
-            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            cursor: pointer;
-            position: relative;
-            animation: float 3s ease-in-out infinite;
-            box-shadow: inset -5px -5px 15px rgba(0,0,0,0.2);
-        }
-
-        .balloon::after {
-            content: '';
-            position: absolute;
-            bottom: -25px;
-            width: 1.5px;
-            height: 25px;
-            background: rgba(255,255,255,0.6);
-        }
-
-        .balloon:nth-child(2) { animation-delay: 0.5s; background: radial-gradient(circle at 30% 30%, #ffb3c6, #a4133c); }
-        .balloon:nth-child(3) { animation-delay: 1s; }
-        .balloon:nth-child(4) { animation-delay: 1.5s; background: radial-gradient(circle at 30% 30%, #ffccd5, #800f2f); }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        /* Polaroid Popup / Card */
-        .polaroid-card {
-            background: white;
-            color: var(--text-dark);
-            padding: 12px 12px 25px 12px;
-            border-radius: 8px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-            margin-top: 20px;
-            max-width: 260px;
-            display: none;
-            animation: popIn 0.4s ease;
-        }
-
-        .polaroid-card img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            border-radius: 4px;
-        }
-
-        @keyframes popIn {
-            0% { transform: scale(0.7); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
-        /* 5. Photo Gallery & Timeline */
-        .gallery-scroll {
-            display: flex;
-            overflow-x: auto;
-            gap: 15px;
-            width: 100%;
-            padding: 15px 5px;
-            scroll-snap-type: x mandatory;
-        }
-
-        .gallery-item {
-            min-width: 220px;
-            background: white;
-            padding: 10px 10px 20px;
-            border-radius: 8px;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
-            scroll-snap-align: center;
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 4px;
-        }
-
-        .timeline {
-            border-left: 3px dashed var(--primary-pink);
-            padding-left: 20px;
-            text-align: left;
-            margin-top: 20px;
-            width: 100%;
-        }
-
-        .timeline-box {
-            background: white;
-            padding: 15px;
-            border-radius: 14px;
-            margin-bottom: 15px;
+function confetti(){
+ for(let i=0;i<24;i++){
+  let el=document.createElement('div');
+  el.innerText=['🎉','💖','✨','🎊'][Math.floor(Math.random()*4)];
+  el.style.position='fixed';
+  el.style.left=Math.random()*100+'vw';
+  el.style.top='-30px';
+  el.style.fontSize='25px';
+  el.style.zIndex='30';
+  el.style.pointerEvents='none';
+  document.body.appendChild(el);
+  let y=0;
+  let fall=setInterval(()=>{
+   y+=5;
+   el.style.top=y+'px';
+   if(y>innerHeight){
+    clearInterval(fall);
+    el.remove();
+   }
+  },25);
+ }
+}
+</script>
+</body>
+</html>
